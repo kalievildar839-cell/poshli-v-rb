@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пошли в рб</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#e0e7ff,#fce7f3);font-family:system-ui,sans-serif;color:#242039}main{text-align:center;background:#ffffffce;padding:clamp(32px,8vw,80px);border-radius:32px;box-shadow:0 20px 60px #39305c20}h1{font-size:clamp(36px,7vw,76px);margin:0 0 32px}button{border:0;border-radius:16px;padding:14px 38px;font:600 22px system-ui;cursor:pointer;margin:6px;transition:transform .15s}button:hover{transform:translateY(-3px)}#no{background:#e5e7eb;color:#343746}#yes{background:#7454df;color:white}p{font-size:20px;margin:20px 0 0}
+</style>
+<main><h1>пошли в рб</h1><button id="no">Нет</button><button id="yes">Да</button><p id="message" aria-live="polite" hidden></p></main>
+<script>
+const message=document.getElementById('message');
+document.getElementById('yes').onclick=()=>{message.hidden=false;message.textContent='Ура, пошли! 🎉'};
+const no = document.getElementById('no');
+no.onclick = () => {
+  const rect = no.getBoundingClientRect();
+  no.style.position = 'fixed';
+  no.style.margin = '0';
+  const maxX = Math.max(0, window.innerWidth - rect.width);
+  const maxY = Math.max(0, window.innerHeight - rect.height);
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+  no.style.zIndex = '10';
+};
+</script></html>
+
